@@ -37,6 +37,8 @@ require("leos").setup({
   invert_tabline = false,
   invert_intend_guides = false,
   inverse = true,
+  enableXmas = false, -- новогодняя переливающаяся строка состояния
+  xmasSpeed = 1,      -- скорость переливания (0.1 — медленно, 10 — быстро)
   contrast = "",
   palette_overrides = {},
   overrides = {},

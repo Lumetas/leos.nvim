@@ -33,6 +33,8 @@
 --- @field invert_tabline boolean?
 --- @field invert_intend_guides boolean?
 --- @field inverse boolean?
+--- @field enableXmas boolean?
+--- @field xmasSpeed number?
 --- @field overrides table<string, HighlightDefinition>?
 --- @field palette_overrides table<string, string>?
 
@@ -56,6 +58,8 @@ Leos.config = {
   invert_tabline = false,
   invert_intend_guides = false,
   inverse = true,
+  enableXmas = false,
+  xmasSpeed = 1,
   contrast = "",
   palette_overrides = {},
   overrides = {},
@@ -1034,6 +1038,9 @@ Leos.start = function()
   for group, settings in pairs(groups) do
     vim.api.nvim_set_hl(0, group, settings)
   end
+
+  -- новогодняя анимация статусбара (StatusLine / StatusLineNC)
+  require("leos.xmas").start(Leos.config.enableXmas, Leos.config.xmasSpeed)
 end
 
 return Leos
